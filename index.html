@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Tourism Explorer | Discover Incredible India</title>
+    
+    <!-- Meta Descriptions for SEO -->
+    <meta name="description" content="Explore Temples, Trekking Trails, Hill Stations, Beaches, and UNESCO Heritage Sites across India. Plan your customized budget travel with Bharat Tourism Explorer's AI Trip Planner. Created by Satish Pandey.">
+    <meta name="keywords" content="Incredible India, Indian Tourism, Temples, Trekking routes, Heritage Sites, AI Travel Planner, India Map, Taj Mahal, Kedarnath, Vaishno Devi, Satish Pandey">
+    <meta name="author" content="Satish Pandey">
+    
+    <!-- Open Graph (Facebook / LinkedIn) Meta Tags -->
+    <meta property="og:title" content="Bharat Tourism Explorer | Discover Incredible India">
+    <meta property="og:description" content="India's most comprehensive AI-powered tourism platform. Explore places, estimate travel costs, view maps, and plan itineraries.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bharattourismexplorer.com">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================== HEADER & NAVIGATION ==================== -->
+    <header>
+        <nav class="glass-nav" id="main-navigation">
+            <div class="container nav-container">
+                <a href="#" class="logo-link" onclick="switchTab('home')" id="nav-logo">
+                    <div class="logo-flag">
+                        <div class="flag-orange"></div>
+                        <div class="flag-white"><div class="flag-blue-dot"></div></div>
+                        <div class="flag-green"></div>
+                    </div>
+                    <span>Bharat <span class="text-saffron">Tourism</span> <span class="text-green">Explorer</span> <span class="badge badge-gold" style="font-size: 0.65rem; padding: 2px 6px;">AI</span></span>
+                </a>
+                
+                <ul class="nav-menu" id="nav-links">
+                    <li><a href="#home" class="nav-item-link active" onclick="switchTab('home')">Home</a></li>
+                    <li><a href="#destinations" class="nav-item-link" onclick="switchTab('destinations')">Destinations</a></li>
+                    <li><a href="#temples" class="nav-item-link" onclick="switchTab('temples')">Temple Explorer</a></li>
+                    <li><a href="#trekking" class="nav-item-link" onclick="switchTab('trekking')">Trekking Hub</a></li>
+                    <li><a href="#ai-planner" class="nav-item-link" onclick="switchTab('ai-planner')">AI Planner</a></li>
+                    <li><a href="#community" class="nav-item-link" onclick="switchTab('community')">Community</a></li>
+                    <li><a href="#admin" class="nav-item-link" onclick="switchTab('admin')">Admin Portal</a></li>
+                    <li><a href="#about-contact" class="nav-item-link" onclick="switchTab('about-contact')">About & Contact</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="theme-toggle flex-center" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle light/dark theme">
+                        🌙
+                    </button>
+                    <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open navigation menu">
+                        ☰
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINERS ==================== -->
+    <main class="main-content" id="app-viewport">
+        <div class="container">
+
+            <!-- ==================== GAMIFICATION PROGRESS WIDGET ==================== -->
+            <div class="gamification-widget glass-panel" id="user-gamification">
+                <div class="gamification-points-wrap">
+                    <div class="level-shield flex-center" id="user-level">1</div>
+                    <div>
+                        <h4 style="margin: 0; font-size: 1rem;"><span class="text-saffron">Yatra</span> Level: <span id="level-title">Explorer Novice</span></h4>
+                        <p style="margin: 0; font-size: 0.8rem; color: var(--text-muted);">Points: <span id="user-points" class="text-gold" style="font-weight:700;">100</span> XP | Unlocked Badges: <span id="badge-count" class="text-saffron">1</span>/4</p>
+                    </div>
+                </div>
+                <div class="badge-collection">
+                    <div class="achievement-badge unlocked" id="badge-pioneer" title="Hidden Gem Pioneer: Saved a hidden gem to wishlist">🗺️</div>
+                    <div class="achievement-badge" id="badge-temple" title="Temple Explorer: Saved 2+ temples or written a temple review">🕌</div>
+                    <div class="achievement-badge" id="badge-trek" title="Trekking Master: Plotted an altitude trek or itinerary">🧗</div>
+                    <div class="achievement-badge" id="badge-heritage" title="Heritage Hunter: Saved a UNESCO Heritage monument">👑</div>
+                </div>
+            </div>
+
+            <!-- ==================== TAB VIEW: HOME ==================== -->
+            <section id="view-home" class="tab-view active-view">
+                
+                <!-- Hero Section Carousel -->
+                <div class="hero-wrapper">
+                    <div class="hero-bg-carousel" id="hero-carousel">
+                        <div class="hero-bg-slide active-slide" style="background-image: url('https://images.unsplash.com/photo-1564507592333-c60657eea523?q=80&w=1600&auto=format&fit=crop');"></div>
+                        <div class="hero-bg-slide" style="background-image: url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1600&auto=format&fit=crop');"></div>
+                        <div class="hero-bg-slide" style="background-image: url('https://images.unsplash.com/photo-1598091383021-15ddea10925d?q=80&w=1600&auto=format&fit=crop');"></div>
+                    </div>
+                    <div class="hero-overlay"></div>
+                    
+                    <div class="hero-content">
+                        <h1 class="hero-title">Discover <span class="gradient-headline">Incredible India</span></h1>
+                        <p class="hero-subtitle">Explore Temples, Trekking Trails, Historical Sites, Beaches and Hidden Gems Across India through AI-powered travel tools.</p>
+                        
+                        <!-- Main Search Bar -->
+                        <div class="search-block-container">
+                            <div class="search-bar-wrap">
+                                <span class="search-icon">🔍</span>
+                                <input type="text" class="search-input" id="main-search-input" placeholder="Search Taj Mahal, Kedarnath Temple, Goa, Valley of Flowers..." onkeyup="handleHomeSearch(event)">
+                                <button class="btn search-btn" onclick="triggerMainSearch()">Explore</button>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.8rem; color: rgba(255,255,255,0.7);" id="quick-keywords-label">
+                                Popular Searches: <a href="#" class="text-gold" onclick="fillSearch('Taj Mahal')">Taj Mahal</a> | <a href="#" class="text-gold" onclick="fillSearch('Kedarnath')">Kedarnath</a> | <a href="#" class="text-gold" onclick="fillSearch('Valley of Flowers')">Valley of Flowers</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive SVG Map of India Section -->
+                <div class="map-section">
+                    <div class="section-header">
+                        <div class="section-headline-group">
+                            <h2>Interactive <span class="gradient-headline">India Map Explorer</span></h2>
+                            <p>Select any highlighted state to instantly filter destinations, uncover local cultural festivals, and reveal hidden villages.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="map-layout">
+                        <!-- SVG map box -->
+                        <div class="map-svg-container glass-panel">
+                            <svg class="india-svg" viewBox="0 0 600 650" id="india-svg-map">
+                                <!-- Stylized state boundaries -->
+                                <!-- North -->
+                                <path class="state-path" id="IN-JK" d="M 230,50 L 260,35 L 290,45 L 310,80 L 295,120 L 260,115 L 235,90 Z" title="Jammu & Kashmir / Ladakh" onclick="selectState('Jammu & Kashmir')" />
+                                <path class="state-path" id="IN-HP" d="M 265,116 L 290,120 L 315,100 L 325,120 L 305,150 L 285,155 L 270,140 Z" title="Himachal Pradesh" onclick="selectState('Himachal Pradesh')" />
+                                <path class="state-path" id="IN-UT" d="M 290,156 L 310,152 L 340,165 L 350,195 L 315,225 L 300,190 Z" title="Uttarakhand" onclick="selectState('Uttarakhand')" />
+                                <path class="state-path" id="IN-PB" d="M 235,116 L 260,116 L 270,140 L 255,165 L 225,160 L 220,135 Z" title="Punjab" onclick="selectState('Punjab')" />
+                                <!-- West -->
+                                <path class="state-path" id="IN-RJ" d="M 160,180 L 220,165 L 250,190 L 270,240 L 240,290 L 175,270 L 150,210 Z" title="Rajasthan" onclick="selectState('Rajasthan')" />
+                                <path class="state-path" id="IN-GJ" d="M 100,280 L 160,270 L 180,310 L 195,350 L 155,360 L 130,340 L 105,330 L 95,300 Z" title="Gujarat" onclick="selectState('Gujarat')" />
+                                <path class="state-path" id="IN-MH" d="M 175,360 L 230,345 L 290,360 L 300,430 L 235,465 L 185,410 Z" title="Maharashtra" onclick="selectState('Maharashtra')" />
+                                <path class="state-path" id="IN-GA" d="M 195,470 Q 200,475 202,485 L 190,490 Z" title="Goa" onclick="selectState('Goa')" />
+                                <!-- South -->
+                                <path class="state-path" id="IN-KA" d="M 196,491 L 225,480 L 255,475 L 270,520 L 255,580 L 220,570 L 205,530 Z" title="Karnataka" onclick="selectState('Karnataka')" />
+                                <path class="state-path" id="IN-KL" d="M 220,571 L 240,575 L 250,600 L 240,640 L 225,620 Z" title="Kerala" onclick="selectState('Kerala')" />
+                                <path class="state-path" id="IN-TN" d="M 252,581 L 272,525 L 305,540 L 300,600 L 280,630 L 255,620 Z" title="Tamil Nadu" onclick="selectState('Tamil Nadu')" />
+                                <!-- North-Central / Central / East -->
+                                <path class="state-path" id="IN-UP" d="M 275,235 L 310,226 L 350,196 L 390,215 L 400,260 L 360,290 L 300,285 Z" title="Uttar Pradesh" onclick="selectState('Uttar Pradesh')" />
+                                <path class="state-path" id="IN-MP" d="M 215,295 L 275,286 L 295,290 L 330,295 L 340,365 L 255,385 L 210,340 Z" title="Madhya Pradesh" onclick="selectState('Madhya Pradesh')" />
+                                <path class="state-path" id="IN-BR" d="M 401,230 L 440,240 L 450,280 L 410,295 L 395,270 Z" title="Bihar" onclick="selectState('Bihar')" />
+                                <path class="state-path" id="IN-WB" d="M 451,260 L 480,265 L 475,320 L 460,360 L 445,310 Z" title="West Bengal" onclick="selectState('West Bengal')" />
+                                <path class="state-path" id="IN-NE" d="M 481,240 L 520,225 L 560,230 L 580,260 L 550,290 L 490,280 L 475,250 Z" title="North-East India (Assam / Meghalaya / Arunachal)" onclick="selectState('Meghalaya')" />
+                                <path class="state-path" id="IN-AP" d="M 271,460 L 295,435 L 330,465 L 320,530 L 271,519 Z" title="Andhra Pradesh" onclick="selectState('Karnataka')" />
+                                
+                                <!-- Decorative labels for sea -->
+                                <text x="60" y="520" fill="var(--text-muted)" font-size="11" letter-spacing="1">ARABIAN SEA</text>
+                                <text x="440" y="520" fill="var(--text-muted)" font-size="11" letter-spacing="1">BAY OF BENGAL</text>
+                                <text x="240" y="640" fill="var(--text-muted)" font-size="10" letter-spacing="1">INDIAN OCEAN</text>
+                            </svg>
+                        </div>
+                        
+                        <!-- Map Details Output panel -->
+                        <div class="map-state-info glass-panel" id="state-detail-panel">
+                            <div>
+                                <div class="state-info-header">
+                                    <h3 id="map-state-name">📍 Select a State</h3>
+                                    <span class="badge badge-saffron" id="map-state-region">Region</span>
+                                </div>
+                                <div class="state-info-body">
+                                    <p id="map-state-desc" style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">Click on any highlighted boundary in the India Map to inspect local attractions, secret villages, and religious festivals in real time.</p>
+                                    
+                                    <div class="state-meta-grid" id="state-meta-box" style="display: none;">
+                                        <div class="state-meta-item">
+                                            <strong>Cultural Festival</strong>
+                                            <span id="map-state-festival">Festival Name</span>
+                                        </div>
+                                        <div class="state-meta-item">
+                                            <strong>Hidden Gem</strong>
+                                            <span id="map-state-gem">Village / Valley</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="state-actions" id="state-action-box" style="display: none; padding-top: 1.5rem; border-top:1px solid var(--border-glass)">
+                                <button class="btn btn-primary" onclick="viewStateDestinations()">Show All Places</button>
+                                <button class="btn btn-secondary" onclick="viewStateHelplines()">Emergency Contacts</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categories Quick Grid -->
+                <div class="section-header">
+                    <div class="section-headline-group">
+                        <h2>Explore by <span class="gradient-headline">Categories</span></h2>
+                        <p>Browse beautiful tourist places, trekking routes, spiritual shrines, and scenic hill stations by niche.</p>
+                    </div>
+                </div>
+                
+                <div class="categories-grid" id="home-categories-grid">
+                    <!-- Cards will be populated dynamically -->
+                </div>
+
+                <!-- Featured / Popular Places -->
+                <div class="section-header">
+                    <div class="section-headline-group">
+                        <h2>Famous <span class="gradient-headline">Destinations</span></h2>
+                        <p>Explore some of the most historic and breathtaking destinations in Incredible India.</p>
+                    </div>
+                    <button class="btn btn-secondary" onclick="switchTab('destinations')">View All</button>
+                </div>
+                <div class="destination-grid" id="featured-destinations-grid">
+                    <!-- Cards will be loaded dynamically by script.js -->
+                </div>
+
+                <!-- Hidden Gems Highlight -->
+                <div class="section-header" style="margin-top: 3rem;">
+                    <div class="section-headline-group">
+                        <h2>India's <span class="gradient-headline-green">Secret Places & Hidden Gems</span></h2>
+                        <p>Escape the crowds. Discover unknown villages, secret waterfalls, and less crowded trekking routes.</p>
+                    </div>
+                </div>
+                <div class="destination-grid" id="hidden-gems-grid">
+                    <!-- Loaded dynamically -->
+                </div>
+            </section>
+
+
+            <!-- ==================== TAB VIEW: ALL DESTINATIONS ==================== -->
+            <section id="view-destinations" class="tab-view">
+                <div class="section-header">
+                    <div class="section-headline-group">
+                        <h2>All <span class="gradient-headline">Indian Destinations</span></h2>
+                        <p>Search, compare, and filter through all registered historical monuments, shrines, beaches, and parks.</p>
+                    </div>
+                </div>
+
+                <!-- Smart Filters Toolbar -->
+                <div class="dest-filters-wrap">
+                    <div class="filter-group">
+                        <label for="filter-search">Keyword</label>
+                        <input type="text" id="filter-search" class="filter-input" placeholder="Type name, district..." oninput="applyFilters()">
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-state">State</label>
+                        <select id="filter-state" class="filter-select" onchange="applyFilters()">
+                            <option value="">All States</option>
+                            <!-- States injected dynamically -->
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-category">Category</label>
+                        <select id="filter-category" class="filter-select" onchange="applyFilters()">
+                            <option value="">All Categories</option>
+                            <option value="Temple">Temples</option>
+                            <option value="Trek">Trekking Trails</option>
+                            <option value="Hill Station">Hill Stations</option>
+                            <option value="Monument">Monuments & Forts</option>
+                            <option value="Beach">Beaches</option>
+                            <option value="National Park">National Parks & Wildlife</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-budget">Max Budget</label>
+                        <select id="filter-budget" class="filter-select" onchange="applyFilters()">
+                            <option value="">Any Budget</option>
+                            <option value="5000">Below ₹5,000</option>
+                            <option value="10000">Below ₹10,000</option>
+                            <option value="20000">Below ₹20,000</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Destinations Output Grid -->
+                <div class="destination-grid" id="all-destinations-grid">
+                    <!-- Cards populated by JS -->
+                </div>
+            </section>
+
+
+            <!-- ==================== TAB VIEW: TEMPLE EXPLORER ==================== -->
+            <section id="view-temples" class="tab-view">
+                <div class="section-header">
+                    <div class="section-headline-group">
+                        <h2>Spiritual Shrines & <span class="gradient-headline">Temple Explorer</span></h2>
+                        <p>Explore ancient holy temples, historical routes, opening darshan timings, major festivals, and spiritual retreats across India.</p>
+                    </div>
+                </div>
+                
+                <div class="destination-grid" id="temple-explorer-grid">
+                    <!-- Loaded dynamically -->
+                </div>
+            </section>
+
+
+            <!-- ==================== TAB VIEW: TREKKING HUB ==================== -->
+            <section id="view-trekking" class="tab-view">
+                <div class="section-header">
+                    <div class="section-headline-group">
+                        <h2>Trekking Trails & <span class="gradient-headline">Mountain Hub</span></h2>
+                        <p>Plan your mountain hikes. Track difficulty, altitude indices, best seasons, and local tour guide availability.</p>
+                    </div>
+                </div>
+                
+                <div class="destination-grid" id="trekking-hub-grid">
+                    <!-- Loaded dynamically -->
+                </div>
+            </section>
+
+
+            <!-- ==================== TAB VIEW: AI TRAVEL PLANNER ==================== -->
+            <section id="view-ai-planner" class="tab-view">
+                <div class="section-header">
+                    <div class="section-headline-group">
+                        <h2>AI Travel Planner & <span class="gradient-headline">Route Guide</span></h2>
+                        <p>Input your parameters, and let our rule-based AI engine draft a custom budget plan, day-by-day itinerary, and local routing guide.</p>
+                    </div>
+                </div>
+
+                <div class="ai-planner-layout">
+                    <!-- Left: Planner Input Cards -->
+                    <div class="form-card glass-panel">
+                        <h3 style="margin-bottom: 1.5rem;" class="text-saffron">✨ Itinerary Planner</h3>
+                        
+                        <div class="form-group">
+                            <label for="ai-state">Target Region / State</label>
+                            <select id="ai-state" class="filter-select" style="width: 100%;">
+                                <option value="Uttarakhand">Uttarakhand (Himalayas)</option>
+                                <option value="Uttar Pradesh">Uttar Pradesh (Heritage)</option>
+                                <option value="Himachal Pradesh">Himachal Pradesh (Adventure)</option>
+                                <option value="Goa">Goa (Beaches)</option>
+                                <option value="Rajasthan">Rajasthan (Desert Forts)</option>
+                                <option value="Kerala">Kerala (Nature Backwaters)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ai-days">Number of Days</label>
+                                <input type="number" id="ai-days" min="1" max="10" value="3" class="filter-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="ai-budget">Max Budget (₹)</label>
+                                <input type="number" id="ai-budget" min="2000" max="100000" value="8000" class="filter-input">
+                            </div>
+                        </div>
+
+                        <hr class="divider">
+                        
+                        <h3 style="margin-bottom: 1.2rem; font-size: 1.1rem;" class="text-green">🗺️ Distance & Route Planner</h3>
+                        <div class="form-group">
+                            <label for="route-origin">Starting City</label>
+                            <select id="route-origin" class="filter-select" style="width:100%;">
+                                <option value="Delhi">New Delhi</option>
+                                <option value="Mumbai">Mumbai</option>
+                                <option value="Bangalore">Bangalore</option>
+                                <option value="Kolkata">Kolkata</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="route-dest">Target Destination</label>
+                            <select id="route-dest" class="filter-select" style="width: 100%;">
+                                <!-- Populated dynamically by destinations database -->
+                            </select>
+                        </div>
+
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="generateAiItinerary()">Generate Plan 🚀</button>
+                    </div>
+
+                    <!-- Right: AI Outputs Panel -->
+                    <div class="glass-panel" style="padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div class="plan-results-wrap" id="ai-results-content">
+                            <!-- Intro State -->
+                            <div class="ai-intro" id="ai-intro-pane">
+                                <div class="ai-logo-brain">🤖</div>
+                                <h3 style="margin-top: 1rem;">Enter travel preferences to get started</h3>
+                                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">Our assistant will draft transport routes, hotel bookings, food cost estimations, and local safety rules.</p>
+                            </div>
+                            
+                            <!-- Display State -->
+                            <div id="ai-itinerary-pane" style="display: none; width: 100%;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-glass); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+                                    <div>
+                                        <h3 id="itinerary-title" class="text-saffron">Custom Uttarakhand Itinerary</h3>
+                                        <p style="font-size: 0.8rem; color: var(--text-muted);" id="itinerary-subtitle">Estimated expenses for 3 days</p>
+                                    </div>
+                                    <div class="badge badge-gold" id="itinerary-total-cost" style="font-size: 1.1rem; padding: 6px 14px;">₹5,400</div>
+                                </div>
+
+                                <!-- Route calculations -->
+                                <div id="route-metric-box" style="margin-bottom: 1.5rem; background: var(--bg-surface); padding: 12px; border-radius: var(--radius-md); border:1px solid var(--border-glass)">
+                                    <h4 style="font-size:0.9rem; margin-bottom: 5px;" class="text-green">🛣️ Route Navigation Results:</h4>
+                                    <p style="font-size: 0.85rem; margin: 0; color:var(--text-muted);">From <strong id="route-start-name" class="text-main">Delhi</strong> to <strong id="route-end-name" class="text-main">Kedarnath</strong>: Distance: <span id="route-distance" class="text-gold" style="font-weight:700;">450 km</span> | Travel time: <span id="route-time" class="text-gold" style="font-weight:700;">11 hrs via NH-34</span></p>
+                                    
+                                    <!-- Dynamic Routing map canvas -->
+                                    <div class="mock-map-canvas" style="margin-top: 10px;">
+                                        <svg>
+                                            <circle cx="50" cy="90" r="8" fill="#FF671F" />
+                                            <text x="45" y="75" fill="white" font-size="10" font-weight="700" id="svg-map-origin-label">Delhi</text>
+                                            
+                                            <!-- Path line -->
+                                            <path d="M 50 90 Q 150 20 280 90 T 500 90" fill="none" stroke="#FFBA08" stroke-width="4" stroke-dasharray="8 4" />
+                                            
+                                            <circle cx="500" cy="90" r="8" fill="#046A38" />
+                                            <text x="460" y="75" fill="white" font-size="10" font-weight="700" id="svg-map-dest-label">Destination</text>
+                                        </svg>
+                                    </div>
+                                </div>
+                                
+                                <div id="itinerary-days-container">
+                                    <!-- Day boxes will be added by javascript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ==================== TAB VIEW: COMMUNITY BOARD ==================== -->
+            <section id="view-community" class="tab-view">
+                <div class="section-header">
+                    <div class="section-headline-group">
+                        <h2>Travel Stories & <span class="gradient-headline">Community Hub</span></h2>
+                        <p>Share local travel itineraries, write detailed reviews, and upload gorgeous photos to inspire fellow yatris.</p>
+                    </div>
+                </div>
+
+                <div class="community-layout">
+                    <!-- Left: Stories Feed -->
+                    <div>
+                        <div class="story-feed" id="community-stories-container">
+                            <!-- Story cards loaded dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Share Story Form -->
+                    <div class="glass-panel" style="padding: 2rem; height: fit-content;">
+                        <h3 class="text-saffron" style="margin-bottom: 1.5rem;">📝 Share Your Yatra</h3>
+                        
+                        <div class="form-group">
+                            <label for="story-username">Your Name</label>
+                            <input type="text" id="story-username" class="filter-input" placeholder="e.g. Satish Pandey" value="Satish Pandey">
+                        </div>
+                        <div class="form-group">
+                            <label for="story-title">Trip Title</label>
+                            <input type="text" id="story-title" class="filter-input" placeholder="e.g. Divine trek to Kedarnath Shanti">
+                        </div>
+                        <div class="form-group">
+                            <label for="story-desc">Share Your Experience</label>
+                            <textarea id="story-desc" rows="5" class="filter-input" placeholder="Detail your route, hotel budget, safety guides..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="story-img-file">Upload Image</label>
+                            <input type="file" id="story-img-file" accept="image/*" class="filter-input" onchange="previewUploadImage(event)">
+                            <img id="upload-preview" class="upload-image-preview" src="#" alt="Upload preview">
+                        </div>
+                        
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="submitCommunityStory()">Post Story ✈️</button>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ==================== TAB VIEW: ADMIN PORTAL ==================== -->
+            <section id="view-admin" class="tab-view">
+                <div class="section-header">
+                    <div class="section-headline-group">
+                        <h2>Platform <span class="gradient-headline">Admin Dashboard</span></h2>
+                        <p>Add new Indian destinations, edit descriptions, adjust cost metrics, manage review items, and oversee user activity logs.</p>
+                    </div>
+                </div>
+
+                <div class="admin-layout">
+                    <!-- Admin Sidebar -->
+                    <div class="admin-sidebar glass-panel">
+                        <ul class="admin-menu">
+                            <li class="admin-menu-link active" onclick="switchAdminPane('stats')">📊 Overview Stats</li>
+                            <li class="admin-menu-link" onclick="switchAdminPane('add-place')">➕ Add Destination</li>
+                            <li class="admin-menu-link" onclick="switchAdminPane('manage-places')">⚙️ Manage Database</li>
+                            <li class="admin-menu-link" onclick="switchAdminPane('reviews')">💬 Manage Reviews</li>
+                        </ul>
+                    </div>
+
+                    <!-- Admin Panes Container -->
+                    <div class="admin-panes glass-panel" style="padding: 2rem; flex: 1;">
+                        
+                        <!-- PANE: STATS -->
+                        <div class="admin-pane active-pane" id="admin-pane-stats">
+                            <h3 style="margin-bottom: 1.5rem;" class="text-saffron">Platform Overview Metrics</h3>
+                            
+                            <div class="admin-grid-stat">
+                                <div class="stat-card glass-panel">
+                                    <div class="stat-num" id="stat-count-destinations">15</div>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Total Places</p>
+                                </div>
+                                <div class="stat-card glass-panel">
+                                    <div class="stat-num" id="stat-count-reviews">32</div>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">User Reviews</p>
+                                </div>
+                                <div class="stat-card glass-panel">
+                                    <div class="stat-num" id="stat-count-users">1,240</div>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Active Yatris</p>
+                                </div>
+                                <div class="stat-card glass-panel">
+                                    <div class="stat-num" id="stat-count-stories">5</div>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Travel Logs</p>
+                                </div>
+                            </div>
+
+                            <h4 style="margin-bottom: 1rem;">System Performance Logs</h4>
+                            <div class="data-table-wrapper">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Timestamp</th>
+                                            <th>Trigger Event</th>
+                                            <th>Status</th>
+                                            <th>IP Address</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>2026-06-02 16:20</td>
+                                            <td>Query search: "Taj Mahal"</td>
+                                            <td><span class="badge badge-green">Success</span></td>
+                                            <td>192.168.1.1</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2026-06-02 16:15</td>
+                                            <td>Itinerary generated: Uttarakhand</td>
+                                            <td><span class="badge badge-green">Success</span></td>
+                                            <td>103.88.22.1</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2026-06-02 15:40</td>
+                                            <td>Community Story uploaded</td>
+                                            <td><span class="badge badge-green">Success</span></td>
+                                            <td>157.44.182.9</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- PANE: ADD PLACE -->
+                        <div class="admin-pane" id="admin-pane-add-place">
+                            <h3 style="margin-bottom: 1.5rem;" class="text-saffron">Add New Indian Destination</h3>
+                            
+                            <form id="admin-add-place-form" onsubmit="handleAdminAddPlace(event)">
+                                <div class="admin-form-grid">
+                                    <div class="form-group">
+                                        <label for="adm-name">Place Name *</label>
+                                        <input type="text" id="adm-name" class="filter-input" required placeholder="e.g. Lotus Temple">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="adm-state">State *</label>
+                                        <input type="text" id="adm-state" class="filter-input" required placeholder="e.g. New Delhi">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="adm-district">District</label>
+                                        <input type="text" id="adm-district" class="filter-input" placeholder="e.g. South Delhi">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="adm-category">Main Category *</label>
+                                        <select id="adm-category" class="filter-select" style="width:100%;" required>
+                                            <option value="Temple">Temple</option>
+                                            <option value="Trek">Trek</option>
+                                            <option value="Hill Station">Hill Station</option>
+                                            <option value="Monument">Monument</option>
+                                            <option value="Beach">Beach</option>
+                                            <option value="National Park">National Park</option>
+                                            <option value="Hidden Gem">Hidden Gem</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group" style="grid-column: span 2;">
+                                        <label for="adm-desc">Description *</label>
+                                        <textarea id="adm-desc" rows="3" class="filter-input" required placeholder="Brief cultural or visual overview..."></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="adm-photo">Photo URL *</label>
+                                        <input type="url" id="adm-photo" class="filter-input" required placeholder="https://images.unsplash.com/..." value="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=600&auto=format&fit=crop">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="adm-besttime">Best Time to Visit</label>
+                                        <input type="text" id="adm-besttime" class="filter-input" placeholder="e.g. October to March">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="adm-entryfee">Entry Fee (₹)</label>
+                                        <input type="number" id="adm-entryfee" class="filter-input" value="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="adm-budget">Est. Transport/Hotel Budget (₹)</label>
+                                        <input type="number" id="adm-budget" class="filter-input" value="4000">
+                                    </div>
+                                    
+                                    <!-- Coordinate maps -->
+                                    <div class="form-group">
+                                        <label for="adm-lat">Latitude</label>
+                                        <input type="text" id="adm-lat" class="filter-input" placeholder="e.g. 28.553">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="adm-lng">Longitude</label>
+                                        <input type="text" id="adm-lng" class="filter-input" placeholder="e.g. 77.258">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">Save Destination to Database 💾</button>
+                            </form>
+                        </div>
+
+                        <!-- PANE: MANAGE PLACES -->
+                        <div class="admin-pane" id="admin-pane-manage-places">
+                            <h3 style="margin-bottom: 1.5rem;" class="text-saffron">Manage Registered Destinations</h3>
+                            
+                            <div class="data-table-wrapper">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Place Name</th>
+                                            <th>State</th>
+                                            <th>Category</th>
+                                            <th>Budget (₹)</th>
+                                            <th style="text-align: right;">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-manage-places-tbody">
+                                        <!-- Loaded by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- PANE: REVIEWS -->
+                        <div class="admin-pane" id="admin-pane-reviews">
+                            <h3 style="margin-bottom: 1.5rem;" class="text-saffron">Manage User Reviews</h3>
+                            
+                            <div class="data-table-wrapper">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Yatri</th>
+                                            <th>Destination</th>
+                                            <th>Rating</th>
+                                            <th>Comment</th>
+                                            <th style="text-align: right;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-manage-reviews-tbody">
+                                        <!-- Loaded dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ==================== TAB VIEW: ABOUT & CONTACT ==================== -->
+            <section id="view-about-contact" class="tab-view">
+                
+                <!-- About Grid -->
+                <div class="section-header">
+                    <div class="section-headline-group">
+                        <h2>About the <span class="gradient-headline">Bharat Tourism Explorer</span></h2>
+                        <p>Uncovering the vision and founder details powering India's comprehensive tourism hub.</p>
+                    </div>
+                </div>
+
+                <div class="community-layout" style="margin-bottom: 4rem;">
+                    <!-- Left story -->
+                    <div class="glass-panel" style="padding: 2.5rem;">
+                        <h3 class="text-saffron" style="margin-bottom: 1.2rem;">Our Vision</h3>
+                        <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-main);">
+                            India is a tapestry of endless landscapes: from the snow-capped Himalayan trekking peaks of Uttarakhand and Himachal, down to the tranquil backwaters of Kerala and golden sands of Goa. Yet, discovering lesser-known secret valleys, calculating precise travel expenses, plotting routes, and accessing spiritual temple information has always been fragmented.
+                        </p>
+                        <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-main); margin-top: 1rem;">
+                            <strong>Bharat Tourism Explorer</strong> is a unified digital canvas mapping every fort, holy shrine, beach, and wildlife park. By combining structured metadata (safety indexes, altitudes, transport costs) with client-side AI trip planning, we offer an interactive navigation platform tailored for domestic and international yatris.
+                        </p>
+                        
+                        <div style="margin-top: 2rem; background: var(--bg-surface); padding: 1.5rem; border-radius: var(--radius-md); border:1px solid var(--border-glass)">
+                            <h4 class="text-green" style="margin-bottom: 0.5rem;">👨‍💻 Founder Profile</h4>
+                            <p style="font-style: italic; line-height: 1.7; font-size: 0.95rem; margin-top: 8px;">
+                                "<strong>Satish Pandey</strong> created Bharat Tourism Explorer to help travelers discover every beautiful destination, temple, trekking route, and heritage site across India through a single platform."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right profile visual -->
+                    <div class="glass-panel" style="padding: 2rem; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                        <div class="story-avatar flex-center" style="width: 100px; height: 100px; font-size: 2.5rem; border: 4px solid var(--accent-saffron); margin-bottom: 1.5rem;">SP</div>
+                        <h3>Satish Pandey</h3>
+                        <p style="color: var(--accent-saffron); font-weight: 600; font-size: 0.9rem; margin-top: 4px;">Founder & Lead Architect</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem; line-height: 1.6;">Bharat Tourism Explorer AI</p>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">satish@bharattourism.com</p>
+                        
+                        <a href="https://wa.me/919999999999" class="btn btn-green" style="width: 100%; margin-top: 1.5rem;" target="_blank">🟢 WhatsApp Business Chat</a>
+                    </div>
+                </div>
+
+                <!-- Contact Form & SEO generator Grid -->
+                <div class="ai-planner-layout">
+                    <!-- Contact form -->
+                    <div class="glass-panel" style="padding: 2rem;">
+                        <h3 class="text-saffron" style="margin-bottom: 1.5rem;">✉️ Send Message</h3>
+                        
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                            <div class="form-group">
+                                <label for="cnt-name">Name</label>
+                                <input type="text" id="cnt-name" class="filter-input" required placeholder="Enter your name">
+                            </div>
+                            <div class="form-group">
+                                <label for="cnt-email">Email</label>
+                                <input type="email" id="cnt-email" class="filter-input" required placeholder="Enter email address">
+                            </div>
+                            <div class="form-group">
+                                <label for="cnt-msg">Message</label>
+                                <textarea id="cnt-msg" rows="4" class="filter-input" required placeholder="Write your inquiry..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Inquiry</button>
+                        </form>
+                    </div>
+
+                    <!-- SEO Schema & Sitemap Simulator Panel -->
+                    <div class="glass-panel" style="padding: 2rem;">
+                        <h3 class="text-green" style="margin-bottom: 1rem;">🔍 SEO Schema & Sitemap</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem;">Renders machine-readable Google Structured Data JSON-LD schemas and maps site hierarchy for search crawler bots automatically.</p>
+                        
+                        <div class="form-group">
+                            <label for="seo-select-dest">Inspect JSON-LD Schema For:</label>
+                            <select id="seo-select-dest" class="filter-select" style="width:100%;" onchange="generateSchemaMarkup()">
+                                <!-- Loaded dynamically -->
+                            </select>
+                        </div>
+                        
+                        <label>Generated JSON-LD Structured Data Schema:</label>
+                        <pre id="seo-schema-output" style="background:#0e1017; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-glass); font-size:0.75rem; color:#a7f3d0; overflow-x:auto; max-height: 180px;"></pre>
+                        
+                        <!-- Sitemap visualization -->
+                        <details style="margin-top: 1.5rem; cursor:pointer;">
+                            <summary style="font-weight:700; font-size: 0.9rem;" class="text-saffron">🗺️ View Visual XML Sitemap</summary>
+                            <ul style="font-size:0.8rem; line-height: 1.7; padding-left:20px; margin-top: 8px; color:var(--text-muted);">
+                                <li><code>&lt;url&gt; https://bharattourismexplorer.com/home &lt;/url&gt;</code></li>
+                                <li><code>&lt;url&gt; https://bharattourismexplorer.com/destinations &lt;/url&gt;</code></li>
+                                <li><code>&lt;url&gt; https://bharattourismexplorer.com/temples &lt;/url&gt;</code></li>
+                                <li><code>&lt;url&gt; https://bharattourismexplorer.com/trekking &lt;/url&gt;</code></li>
+                                <li><code>&lt;url&gt; https://bharattourismexplorer.com/ai-planner &lt;/url&gt;</code></li>
+                                <li><code>&lt;url&gt; https://bharattourismexplorer.com/community &lt;/url&gt;</code></li>
+                                <li><code>&lt;url&gt; https://bharattourismexplorer.com/about &lt;/url&gt;</code></li>
+                            </ul>
+                        </details>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ==================== SIDE-BY-SIDE COMPARISON WIDGET ==================== -->
+    <div class="compare-drawer" id="comparison-drawer-widget">
+        <div class="compare-drawer-header">
+            <h4>🔄 Compare Places (<span id="compare-count-badge">0</span>/3)</h4>
+            <div style="display:flex; gap:10px;">
+                <button class="btn btn-primary" onclick="showComparisonModal()" id="compare-action-btn" disabled>Compare Side-by-Side</button>
+                <button class="btn btn-secondary" onclick="clearComparison()">Clear</button>
+            </div>
+        </div>
+        <div class="compare-drawer-slots" id="compare-slots-container">
+            <!-- Render slots dynamically -->
+        </div>
+    </div>
+
+    <!-- ==================== COMPARISON SIDE-BY-SIDE DIALOG ==================== -->
+    <div class="compare-modal-overlay flex-center" id="compare-results-modal">
+        <div class="compare-modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-glass); padding-bottom:1rem;">
+                <h3 class="text-saffron">🔄 Side-by-Side Destination Comparison</h3>
+                <button class="btn btn-secondary btn-icon flex-center" onclick="closeComparisonModal()" style="border-radius:50%;">✕</button>
+            </div>
+            
+            <table class="compare-table" id="compare-table-element">
+                <!-- Table generated dynamically -->
+            </table>
+        </div>
+    </div>
+
+    <!-- ==================== DETAIL OVERLAY MODAL ==================== -->
+    <div class="detail-modal-overlay" id="detail-card-modal">
+        <div class="detail-modal-content" id="detail-modal-inner-content">
+            <!-- Contents are dynamically parsed and drawn by script.js -->
+        </div>
+    </div>
+
+    <!-- ==================== SITE FOOTER ==================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">
+                    <h3>Bharat <span class="text-saffron">Tourism</span> <span class="text-green">Explorer</span></h3>
+                    <p style="font-size:0.85rem; margin-top:8px;">A comprehensive, unified digital canvas mapping every trekking trail, heritage fort, holy shrine, and hidden beach across Incredible India.</p>
+                </div>
+                <div>
+                    <h4 class="footer-title">Explore Hub</h4>
+                    <ul class="footer-links">
+                        <li><a href="#destinations" onclick="switchTab('destinations')">All Destinations</a></li>
+                        <li><a href="#temples" onclick="switchTab('temples')">Holy Temples</a></li>
+                        <li><a href="#trekking" onclick="switchTab('trekking')">Mountain Treks</a></li>
+                        <li><a href="#ai-planner" onclick="switchTab('ai-planner')">AI Travel Planner</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Platform Features</h4>
+                    <ul class="footer-links">
+                        <li><a href="#community" onclick="switchTab('community')">Community stories</a></li>
+                        <li><a href="#admin" onclick="switchTab('admin')">Admin Panel</a></li>
+                        <li><a href="#about-contact" onclick="switchTab('about-contact')">Schema & Sitemap</a></li>
+                        <li><a href="#about-contact" onclick="switchTab('about-contact')">WhatsApp Business Portal</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Corporate Info</h4>
+                    <p style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Founder:</strong> Satish Pandey</p>
+                    <p style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Email:</strong> contact@bharattourism.com</p>
+                    <p style="font-size: 0.85rem;"><strong>Office:</strong> New Delhi, India</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Bharat Tourism Explorer. Developed by Satish Pandey. All rights reserved.</p>
+                <div style="display:flex; gap:1.5rem;">
+                    <a href="#about-contact" onclick="switchTab('about-contact')" style="font-size:0.85rem;">Privacy Policy</a>
+                    <a href="#about-contact" onclick="switchTab('about-contact')" style="font-size:0.85rem;">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- App Engine Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
